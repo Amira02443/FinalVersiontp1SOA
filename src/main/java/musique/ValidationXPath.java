@@ -15,9 +15,13 @@ import javax.xml.parsers.DocumentBuilderFactory;
 public class ValidationXPath {
 
     public static void main(String[] args) {
-        // Load files from classpath (resources folder)
-        InputStream xmlStream = ValidationXPath.class.getClassLoader().getResourceAsStream("musique.xml");
-        InputStream xsdStream = ValidationXPath.class.getClassLoader().getResourceAsStream("musique.xsd");
+        // Load XSD file for validation
+        InputStream xsdStream = ValidationXPath.class.getClassLoader()
+            .getResourceAsStream("musique.xsd");
+
+        // Load XML file for validation (first time)
+        InputStream xmlStream = ValidationXPath.class.getClassLoader()
+            .getResourceAsStream("musique.xml");
 
         // Validation XML/XSD
         try {
@@ -38,10 +42,11 @@ public class ValidationXPath {
             System.out.println("Erreur validation XML/XSD : " + e.getMessage());
         }
 
-        // Interrogation XPath
+        // Interrogation XPath - RELOAD the XML stream (streams can only be read once)
         try {
-            // Reload the XML stream for XPath (streams can only be read once)
-            xmlStream = ValidationXPath.class.getClassLoader().getResourceAsStream("musique.xml");
+            // IMPORTANT: Reload the XML stream for XPath processing
+            xmlStream = ValidationXPath.class.getClassLoader()
+                .getResourceAsStream("musique.xml");
             
             if (xmlStream == null) {
                 throw new IllegalArgumentException("musique.xml not found in resources!");
@@ -61,6 +66,7 @@ public class ValidationXPath {
             }
         } catch (Exception e) {
             System.out.println("Erreur XPath : " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }
