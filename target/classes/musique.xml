@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<musique>
+    <chanson id="c1">
+        <titre>Imagine</titre>
+        <artiste>John Lennon</artiste>
+        <album>Imagine</album>
+        <annee>1971</annee>
+        <genre>Pop</genre>
+    </chanson>
+    <chanson id="c2">
+        <titre>Bohemian Rhapsody</titre>
+        <artiste>Queen</artiste>
+        <album>A Night at the Opera</album>
+        <annee>1975</annee>
+        <genre>Rock</genre>
+    </chanson>
+    <chanson id="c3">
+        <titre>Shape of You</titre>
+        <artiste>Ed Sheeran</artiste>
+        <album>Divide</album>
+        <annee>2017</annee>
+        <genre>Pop</genre>
+    </chanson>
+</musique>
